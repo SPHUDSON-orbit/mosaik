@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaik Services Group</title>
+<meta name="description" content="Mock website for Mosaik Services Group, with a page for each division, demonstrating Mia, the AI receptionist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, local, plain-spoken; one group that handles the moving pieces.
+   IDEA: a mosaic: six coloured tiles (one per division) that fit into one picture.
+   PICTURE: a tiled mosaic panel on the home page; each division page takes its tile's colour and shows a sample call with Mia.
+   COLOUR and TYPE: white ground, deep navy, one tile colour per division; Bricolage Grotesque + Manrope.
+   LAYOUT: home (hero, hours strip, Mia, divisions, why, FAQ, quote, contact) plus six division pages routed by #/slug. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b111b);--ink:light-dark(#14202f,#e7edf5);--mute:light-dark(#566577,#a3b1c2);
+--navy:light-dark(#17304f,#8fb4e3);--deep:light-dark(#122640,#0f1c2e);--tint:light-dark(#f1f5fa,#121c2a);
+--line:light-dark(#d9e2ec,#243349);--card:light-dark(#ffffff,#101927);
+--it:#3a6ea5;--pest:#d9643f;--clean:#2a9d8f;--mkt:#8a5cd6;--lawn:#4f9d3a;--work:#c8920f;--hosp:#c2456b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;font-weight:700;line-height:1.06;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}h3{font-weight:700}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.lead{color:var(--mute);max-width:62ch;margin:0}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:700 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:var(--navy);color:#fff}.btn.s{background:var(--tint);color:var(--navy)}
+:root[data-theme=dark] .btn.p{color:#0b111b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{color:#0b111b}}
+:focus-visible{outline:3px solid var(--work);outline-offset:2px}html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ph{white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px "Bricolage Grotesque",sans-serif;text-decoration:none;margin-right:auto;line-height:1.1}
+.logo small{display:block;font:600 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;font-weight:600;font-size:15.5px}
+.links>a,.dd>summary{text-decoration:none;color:var(--mute);padding:6px 0;cursor:pointer}.links>a:hover,.dd>summary:hover{color:var(--ink)}
+.dd{position:relative}.dd>summary{list-style:none;display:flex;align-items:center;gap:6px}.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.ddm{position:absolute;top:calc(100% + 10px);left:-14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:270px;box-shadow:0 24px 48px -24px rgba(18,38,64,.45);display:grid;gap:2px;z-index:6}
+.ddm a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.ddm a:hover{background:var(--tint)}.ddm a i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.links a[aria-current=page],.dd.on>summary{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:900px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;overflow-y:visible}.links>*{flex:none}.ddm{position:fixed;left:16px;right:16px;top:auto;min-width:0}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="10.5" height="10.5" rx="2.5" fill="var(--clean)"/><rect x="12.75" y="1" width="10.5" height="10.5" rx="2.5" fill="var(--pest)"/><rect x="24.5" y="1" width="10.5" height="10.5" rx="2.5" fill="var(--it)"/><rect x="1" y="12.75" width="10.5" height="10.5" rx="2.5" fill="var(--mkt)"/><rect x="12.75" y="12.75" width="22.25" height="22.25" rx="3" fill="var(--navy)"/><rect x="1" y="24.5" width="10.5" height="10.5" rx="2.5" fill="var(--lawn)"/><rect x="18" y="18" width="12" height="12" rx="2" fill="var(--work)"/></svg><span>Mosaik<small>Services Group</small></span></a>
+  <div class="links">
+    <details class="dd" id="dd"><summary>Divisions</summary><div class="ddm" id="ddm"></div></details>
+    <a href="#mia">Meet Mia</a><a href="#why">Why Mosaik</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn s ph" href="tel:+12015867244">(201) 586-7244</a>
+  <a class="btn p" href="#quote">Get a Quote</a>
+</div></nav>
+
+<!-- ===================== HOME ===================== -->
+<main id="home">
+
+<style>
+.hero{background:linear-gradient(180deg,var(--tint),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(40px,5vw,72px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font:700 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.hero p{font-size:19px;color:var(--mute);max-width:48ch;margin:18px 0 26px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.mock{font-size:13px;color:var(--mute);margin-top:18px}
+.art{position:relative}.art svg{display:block;width:100%;height:auto;border-radius:24px}
+.art a.tl{cursor:pointer}.art a.tl:hover rect{filter:brightness(1.08)}
+.hero .art{margin-bottom:72px}
+.call{position:absolute;left:clamp(-8px,-2vw,-24px);bottom:-80px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:300px;box-shadow:0 20px 40px -20px rgba(18,38,64,.45)}
+.call b{display:flex;align-items:center;gap:8px;font-size:14px}
+.call b i{width:10px;height:10px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 4px rgba(47,179,107,.18)}
+.call p{margin:6px 0 0;font-size:15px;color:var(--ink);line-height:1.45}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}
+.tile{transform-box:fill-box;transform-origin:center;animation:pop 6s ease-in-out infinite}
+@media(max-width:600px){.hero .art{margin-bottom:0}.call{position:static;margin-top:14px;max-width:none}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="eyebrow">One Group. Multiple Solutions. Strength in Service.</div>
+    <h1>Your business has a lot of moving pieces. We help them work together.</h1>
+    <p>Cleaning, pest control, IT, marketing, lawn care and workforce support from one Amarillo team. Call and Mia, our receptionist, will answer your question or connect you with the right division.</p>
+    <div class="row"><a class="btn p" href="#quote">Get a Quote</a><a class="btn s" href="#divisions">Explore our divisions</a></div>
+    <div class="mock">Mock website for demo purposes.</div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 640 460" role="img" aria-label="A mosaic of coloured tiles, one for each Mosaik division. Each tile links to that division's page.">
+      <rect width="640" height="460" fill="#17304f"/>
+      <g fill="none" stroke="#2a4a72" stroke-width="1"><path d="M0 115H640M0 230H640M0 345H640M160 0V460M320 0V460M480 0V460"/></g>
+      <a class="tl" href="#/commercial-cleaning" aria-label="Commercial Cleaning"><rect class="tile" x="14" y="14" width="292" height="202" rx="18" fill="#2a9d8f"/></a>
+      <a class="tl" href="#/pest-control" aria-label="Pest Control"><rect class="tile" x="320" y="14" width="146" height="100" rx="16" fill="#d9643f" style="animation-delay:1s"/></a>
+      <a class="tl" href="#/it-solutions" aria-label="IT Solutions"><rect class="tile" x="480" y="14" width="146" height="216" rx="16" fill="#3a6ea5" style="animation-delay:2s"/></a>
+      <rect class="tile" x="320" y="128" width="146" height="102" rx="16" fill="#c2456b" style="animation-delay:3s"/>
+      <a class="tl" href="#/marketing-and-media" aria-label="Marketing and Media"><rect class="tile" x="14" y="230" width="146" height="216" rx="16" fill="#8a5cd6" style="animation-delay:4s"/></a>
+      <a class="tl" href="#/lawn-care" aria-label="Lawn Care"><rect class="tile" x="174" y="230" width="292" height="102" rx="16" fill="#4f9d3a" style="animation-delay:5s"/></a>
+      <a class="tl" href="#/workforce-solutions" aria-label="Workforce Solutions"><rect class="tile" x="174" y="346" width="146" height="100" rx="16" fill="#c8920f" style="animation-delay:2.5s"/></a>
+      <rect class="tile" x="334" y="346" width="292" height="100" rx="16" fill="#f3efe6" style="animation-delay:1.5s"/>
+      <rect class="tile" x="480" y="244" width="146" height="88" rx="16" fill="#24466e" style="animation-delay:3.5s"/>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+        <path d="M120 80h40l10 22v74a10 10 0 0 1-10 10h-40a10 10 0 0 1-10-10v-74z"/><path d="M128 80V62h28l18 10"/><path d="M200 90l8 8m0-8l-8 8M222 120v16m-8-8h16M190 150l6 6m0-6l-6 6"/>
+        <ellipse cx="393" cy="70" rx="16" ry="22"/><path d="M393 48v-8M377 62l-14-8M409 62l14-8M377 78h-16M409 78h16M380 90l-12 10M406 90l12 10"/>
+        <rect x="510" y="70" width="86" height="58" rx="6"/><path d="M540 150h26M553 128v22"/><path d="M528 184a36 36 0 0 1 50 0M538 196a20 20 0 0 1 30 0"/><circle cx="553" cy="208" r="2" fill="#fff"/>
+        <path d="M363 196a30 30 0 0 1 60 0zM355 200h76M393 166v-6"/>
+        <path d="M50 330l50-24v80l-50-24zM50 332h-12v28h12M64 368l8 30"/><path d="M116 330l14-8M118 346h16M116 362l14 8"/>
+        <path d="M210 312c6-20 10-30 10-46M226 312c-2-18 4-30 14-40M242 312c2-14 8-22 18-26M258 312c-2-16 2-28 8-34"/><circle cx="420" cy="280" r="16"/><path d="M420 254v-8M420 314v-8M394 280h-8M454 280h-8"/>
+        <circle cx="232" cy="380" r="10"/><path d="M212 424a20 20 0 0 1 40 0"/><circle cx="262" cy="378" r="8" opacity=".7"/>
+        <circle cx="553" cy="288" r="22" stroke-width="4"/><path d="M545 280c0-6 16-6 16 0 0 6-8 6-8 12" stroke-width="4"/>
+      </g>
+      <circle cx="553" cy="298" r="2.5" fill="#fff"/>
+      <text x="350" y="388" font-family="Bricolage Grotesque,Georgia,sans-serif" font-weight="800" font-size="30" fill="#17304f">One relationship.</text>
+      <text x="350" y="422" font-family="Manrope,sans-serif" font-weight="600" font-size="16" fill="#566577">Six divisions, one point of contact</text>
+    </svg>
+    <div class="call" aria-label="Example greeting from Mia"><b><i></i>Mia · on the line</b><p>“Thank you for calling Mosaik Services Group. This is Mia. Which division can I help you with today, or what question can I answer?”</p></div>
+  </div>
+</div></header>
+
+<style>
+.strip{background:var(--deep);color:#fff;padding:16px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:16px}
+.strip b{display:inline-flex;align-items:center;gap:8px}
+.strip b::before{content:"";width:10px;height:10px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 4px rgba(47,179,107,.3)}
+.strip b.closed::before{background:#d9a21b;box-shadow:0 0 0 4px rgba(217,162,27,.3)}
+.strip span{color:#c9d6e6}
+</style>
+<section class="strip" aria-label="Office status"><div class="wrap">
+  <b class="status">Mia is answering calls now</b>
+  <span>Monday to Friday, 8 a.m. to 5 p.m. Central. After hours, leave a voicemail and the team will call you back.</span>
+</div></section>
+
+<style>
+.mia .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.mia .wrap{grid-template-columns:minmax(0,1fr)}}
+.routes{display:grid;gap:12px;margin-top:22px}
+.route{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--tint);border-radius:14px;padding:14px 16px}
+.route span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font:800 17px "Bricolage Grotesque",sans-serif}
+:root[data-theme=dark] .route span{color:#0b111b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .route span{color:#0b111b}}
+.route h3{font-size:18px;margin:2px 0}.route p{margin:0;font-size:15.5px;color:var(--mute)}
+.promise{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--card)}
+.promise h3{font-size:22px;margin-bottom:14px}
+.promise ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.promise li{padding-left:28px;position:relative}
+.promise li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:var(--c,var(--work))}
+.promise li:nth-child(1){--c:var(--clean)}.promise li:nth-child(2){--c:var(--pest)}.promise li:nth-child(3){--c:var(--it)}.promise li:nth-child(4){--c:var(--mkt)}.promise li:nth-child(5){--c:var(--lawn)}.promise li:nth-child(6){--c:var(--work)}
+.say{margin-top:18px;padding:16px 18px;background:var(--tint);border-radius:12px;font-size:16px}
+.say p{margin:6px 0 0;color:var(--mute)}
+</style>
+<section class="band mia" id="mia"><div class="wrap">
+  <div>
+    <h2>Meet Mia, our receptionist</h2>
+    <p class="lead">Mia is Mosaik's AI receptionist. She answers the main line, handles common questions, and puts you through to the right team. Just tell her what you need.</p>
+    <div class="routes">
+      <div class="route"><span>1</span><div><h3>Name a division</h3><p>Say “IT”, “pest control”, “cleaning”, “lawn care”, “marketing”, “payroll” or “hotel”. Mia asks whether you have a question or want the team, then answers or connects you.</p></div></div>
+      <div class="route"><span>?</span><div><h3>Ask a question</h3><p>Hours, service area, how to get a quote, who leads each division, or what a division covers, answered from Mosaik's approved FAQ. If it isn't covered, she won't guess.</p></div></div>
+      <div class="route"><span>→</span><div><h3>Ask for a person</h3><p>Ask for someone by name, or just for a person, and Mia connects you with the front desk.</p></div></div>
+      <div class="route"><span>…</span><div><h3>Not sure who you need?</h3><p>Describe the problem, like “we've got mice in the warehouse” or “our Wi-Fi keeps dropping”, and Mia works out the right division. Still not sure? She'll get you to the front desk.</p></div></div>
+    </div>
+  </div>
+  <aside class="promise">
+    <h3>Mia's promise to every caller</h3>
+    <ul>
+      <li>Short answers, one question at a time</li>
+      <li>Answers only from Mosaik's approved information</li>
+      <li>Never makes up prices: every quote is custom</li>
+      <li>No technical, legal, HR or treatment advice, just the right expert</li>
+      <li>If a team can't pick up, she says so honestly and offers voicemail</li>
+      <li>Tells you she's an AI assistant if you ask</li>
+    </ul>
+    <div class="say"><b>Try it on the demo line</b><p>Call <a class="ph" href="tel:+12015867244" style="color:var(--navy);font-weight:700">(201) 586-7244</a> and ask “Do you treat bed bugs?”, “Do you do snow removal?” or “Can I speak to Ash?”</p></div>
+  </aside>
+</div></section>
+
+<style>
+.divs{background:var(--tint)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:26px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;border-top:6px solid var(--c);display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.d:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(18,38,64,.5)}
+.d header{display:flex;align-items:center;gap:12px}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--c);flex:none;display:grid;place-items:center;color:#fff;font:800 15px "Bricolage Grotesque",sans-serif;font-style:normal}
+.d h3{font-size:21px}.d .who{font-size:14px;color:var(--mute);font-weight:600}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pills li{font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.d .ask{margin-top:auto;font-size:14.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.d .ask b{color:var(--ink)}.d .go{font-weight:700;color:var(--c);white-space:nowrap}
+.hospnote{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hosp);border-radius:14px;padding:16px 18px;font-size:16px}
+</style>
+<section class="band divs" id="divisions"><div class="wrap">
+  <h2>Six divisions. One team behind them.</h2>
+  <p class="lead">Each division is led by a dedicated specialist, backed by a shared Mosaik team. Use one, or bundle several with one point of contact.</p>
+  <div class="dgrid" id="dgrid"></div>
+  <div class="hospnote"><b>Hotel or lodging question?</b><span style="color:var(--mute)">Tell Mia “hotel” or “reservation” and she'll connect you with the Hospitality team.</span></div>
+</div></section>
+
+<style>
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+.pts{display:grid;gap:14px;margin-top:22px}
+.pt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.pt i{width:14px;height:14px;border-radius:4px;margin-top:6px;background:var(--c)}
+.pt b{display:block;font-size:18px}.pt span{color:var(--mute);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chips span{padding:8px 14px;border-radius:99px;background:var(--tint);font-weight:700;font-size:15px}
+.team{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.team>*{border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.team a:hover{border-color:var(--navy)}
+.team b{display:block;font-size:15.5px}.team span{font-size:13.5px;color:var(--mute)}
+</style>
+<section class="band why" id="why"><div class="wrap">
+  <div>
+    <h2>Fewer vendors. One relationship.</h2>
+    <p class="lead">Most businesses juggle a different company for every service. Mosaik brings them together so they share information and work as one team.</p>
+    <div class="pts">
+      <div class="pt" style="--c:var(--clean)"><i></i><div><b>One point of contact</b><span>Coordinate several divisions through one Mosaik contact.</span></div></div>
+      <div class="pt" style="--c:var(--it)"><i></i><div><b>A specialist for each division</b><span>Every division is led by someone who knows that trade.</span></div></div>
+      <div class="pt" style="--c:var(--pest)"><i></i><div><b>Custom quotes, fast</b><span>Pricing is built for your property or project. We get back to quote requests within one business day.</span></div></div>
+      <div class="pt" style="--c:var(--lawn)"><i></i><div><b>Local, statewide</b><span>Based in Amarillo, serving customers across Texas.</span></div></div>
+    </div>
+  </div>
+  <div>
+    <h3 style="font-size:24px">Who we work with</h3>
+    <div class="chips"><span>Hospitality and hotels</span><span>Property management</span><span>Restaurants</span><span>Offices</span><span>Construction</span></div>
+    <h3 style="font-size:24px;margin-top:30px">Leadership</h3>
+    <div class="team">
+      <div><b>Matt Marrs</b><span>Founder and CEO</span></div>
+      <div><b>Elliot Mckinney</b><span>Founder and CFO</span></div>
+      <div><b>Deeter Prater</b><span>Founder and Chief Growth Officer</span></div>
+      <a href="#/it-solutions"><b>Ash Terry</b><span>IT Solutions</span></a>
+      <a href="#/pest-control"><b>Mason Hix</b><span>Pest Control</span></a>
+      <a href="#/commercial-cleaning"><b>Ryan Nash</b><span>Commercial Cleaning</span></a>
+      <a href="#/workforce-solutions"><b>Kadie Smiley</b><span>Workforce Solutions</span></a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.faq{background:var(--tint)}.faq .wrap{max-width:900px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14.5px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .tabs button[aria-pressed=true]{color:#0b111b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-pressed=true]{color:#0b111b}}
+details.q{border-bottom:1px solid var(--line)}
+details.q summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-size:18px;position:relative}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:500;color:var(--navy);transition:transform .2s}
+details.q[open] summary::after{transform:rotate(45deg)}
+details.q p{margin:0 0 18px;max-width:66ch;color:var(--mute)}
+.qtag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:8px}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+  <h2>Common questions</h2>
+  <p class="lead" style="margin-bottom:10px">These are the same answers Mia gives on the phone.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter questions"></div>
+  <div id="qa"></div>
+</div></section>
+
+<style>
+.qt .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:900px){.qt .wrap{grid-template-columns:minmax(0,1fr)}}
+.qt p{color:var(--mute)}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:0 30px 60px -40px rgba(18,38,64,.45)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+form label,fieldset{display:grid;gap:6px;font-weight:700;font-size:15px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px}
+input,textarea{font:16px Manrope,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);cursor:pointer;font-weight:600;font-size:14.5px}
+.picks input{width:18px;height:18px;min-height:0;accent-color:var(--navy);margin:0}
+.picks label:has(input:checked){border-color:var(--navy);background:var(--tint)}
+.note{font-size:14px;color:var(--mute);margin:0}
+#done{display:none;background:var(--tint);border-radius:10px;padding:14px 16px}
+</style>
+<section class="band qt" id="quote"><div class="wrap">
+  <div>
+    <h2>Get a quote</h2>
+    <p>Pick one or more divisions, or choose “Help me build a plan” if you're not sure. Your request goes straight to the right team, and we'll get back to you within one business day.</p>
+    <p><b style="color:var(--ink)">Prefer to talk?</b> Call <a class="ph" href="tel:+12015867244" style="color:var(--navy);font-weight:700">(201) 586-7244</a> and Mia will connect you.</p>
+    <p>Your contact details are only used to respond to your request and are never sold or shared for marketing.</p>
+  </div>
+  <form id="f" novalidate>
+    <div class="two">
+      <label>Full name<input id="fn" autocomplete="name" required></label>
+      <label>Phone<input id="fp" type="tel" autocomplete="tel" required></label>
+    </div>
+    <div class="two">
+      <label>Email<input id="fe" type="email" autocomplete="email"></label>
+      <label>Business and city<input id="fb" placeholder="For example: Route 66 Diner, Amarillo"></label>
+    </div>
+    <fieldset><legend>What do you need?</legend><div class="picks" id="picks"></div></fieldset>
+    <label>Tell us about the job<textarea id="fm" maxlength="500" placeholder="For example: nightly cleaning for a 6,000 sq ft office, plus quarterly pest control"></textarea></label>
+    <button class="btn p" type="submit">Request my quote</button>
+    <div id="done" role="status"></div>
+    <p class="note">Mock form: nothing is sent.</p>
+  </form>
+</div></section>
+
+<style>
+.visit{background:var(--tint)}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+.hrs{width:100%;border-collapse:collapse;font-size:16px}
+.hrs td{padding:12px 4px;border-bottom:1px solid var(--line)}.hrs td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.hrs tr.today td{color:var(--navy);font-weight:800}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:12px 0 0}
+.contact dt{color:var(--mute)}.contact dd{margin:0}
+</style>
+<section class="band visit" id="contact"><div class="wrap">
+  <div>
+    <h2>Office hours</h2>
+    <p class="lead" style="margin-bottom:12px">Central time. Outside these hours, leave a voicemail and the team will call you back.</p>
+    <table class="hrs"><tbody id="hrs"></tbody></table>
+  </div>
+  <div class="contact">
+    <h2 style="font-size:28px">Reach us</h2>
+    <dl>
+      <dt>Phone</dt><dd><a class="ph" href="tel:+12015867244" style="color:var(--navy);font-weight:700">(201) 586-7244</a></dd>
+      <dt>Email</dt><dd><a href="mailto:info@mosaikservicesgroup.com" style="color:var(--navy);font-weight:700;word-break:break-all">info@mosaikservicesgroup.com</a></dd>
+      <dt>Based in</dt><dd>Amarillo, Texas. We come to you, anywhere in Texas.</dd>
+      <dt>Careers</dt><dd>See current openings on our Careers page, or call or email us.</dd>
+    </dl>
+  </div>
+</div></section>
+</main>
+
+<!-- ===================== DIVISION PAGE ===================== -->
+<style>
+.dv{--c:var(--navy)}
+.dhero{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--bg)),var(--bg))}
+.dhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:start;padding:clamp(28px,4vw,48px) max(5vw,16px) clamp(40px,5vw,72px)}
+@media(max-width:900px){.dhero .wrap{grid-template-columns:minmax(0,1fr)}}
+.crumb{font-size:14.5px;color:var(--mute);margin-bottom:22px;grid-column:1/-1}
+.crumb a{color:var(--mute)}.crumb a:hover{color:var(--ink)}
+.dk{display:flex;align-items:center;gap:12px;font:700 14px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:14px}
+.dk .ic{width:34px;height:34px;font-size:13px;letter-spacing:0}
+.dhero h1{font-size:clamp(34px,4.6vw,54px)}
+.dhero .intro{font-size:19px;color:var(--mute);max-width:52ch;margin:18px 0 22px}
+.leadby{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px;margin-bottom:22px}
+.leadby i{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 13px "Bricolage Grotesque",sans-serif;font-style:normal}
+.dv .btn.p{background:var(--c);color:#fff}
+.dv .btn.s{color:var(--ink)}
+.trans{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -40px rgba(18,38,64,.5)}
+.trans>b{display:flex;align-items:center;gap:8px;font-size:14px;padding:2px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.trans>b i{width:10px;height:10px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 4px rgba(47,179,107,.18)}
+.trans>b span{margin-left:auto;color:var(--mute);font-weight:600;font-size:13px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45;margin:8px 0;opacity:0;transform:translateY(6px);animation:in .4s ease forwards}
+.msg small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.msg.mia{background:var(--tint)}
+.msg.you{margin-left:auto;background:var(--c);color:#fff}
+@keyframes in{to{opacity:1;transform:none}}
+.trans .ft{font-size:13px;color:var(--mute);margin:12px 4px 0}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:26px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.sv::before{content:"";position:absolute;left:22px;top:0;width:36px;height:4px;border-radius:0 0 4px 4px;background:var(--c)}
+.sv h3{font-size:20px;margin:6px 0 6px}.sv p{margin:0;color:var(--mute);font-size:16px}
+.callout{background:var(--deep);color:#fff;border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:start;margin-top:clamp(28px,4vw,44px)}
+.callout .ic{width:52px;height:52px;font-size:20px}
+.callout h3{font-size:24px;margin-bottom:6px}.callout p{margin:0;color:#c9d6e6}
+@media(max-width:600px){.callout{grid-template-columns:minmax(0,1fr)}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.chips.c span{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.chips.sayc span{background:transparent;border:1.5px solid var(--line);font-weight:600}
+.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:f}
+.flow li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;counter-increment:f}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font:800 14px "Bricolage Grotesque",sans-serif}
+.flow li span{color:var(--mute)}.flow li b{color:var(--ink)}
+.others{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:20px}
+.others a{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700;color:var(--ink);border-left:5px solid var(--c)}
+.others a:hover{transform:translateY(-2px)}
+.others .ic{width:32px;height:32px;font-size:12px}
+.dcta{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--c) 12%,var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:20px;padding:clamp(22px,3vw,36px)}
+.dcta h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px}.dcta p{margin:0;color:var(--mute)}
+</style>
+<main id="div" class="dv" hidden></main>
+
+<style>
+footer{background:var(--deep);color:#c9d6e6;padding:40px max(5vw,16px) 28px;font-size:15px}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:24px 40px}
+@media(max-width:760px){footer .grid{grid-template-columns:minmax(0,1fr)}}
+footer b{color:#fff;font:800 18px "Bricolage Grotesque",sans-serif;display:block;margin-bottom:8px}
+footer h4{margin:0 0 10px;color:#fff;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:#c9d6e6;text-decoration:none}footer a:hover{color:#fff}
+footer .bot{margin-top:28px;padding-top:18px;border-top:1px solid #2a4060;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+</style>
+<footer><div class="wrap">
+  <div class="grid">
+    <div><b>Mosaik Services Group</b>One Group. Multiple Solutions. Strength in Service.<br>Based in Amarillo. Serving all of Texas.<br><span class="ph">(201) 586-7244</span> · info@mosaikservicesgroup.com</div>
+    <div><h4>Divisions</h4><ul id="fdiv"></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#mia">Meet Mia</a></li><li><a href="#why">Why Mosaik</a></li><li><a href="#faq">FAQ</a></li><li><a href="#quote">Request a Quote</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="bot"><span>Mon–Fri, 8 a.m.–5 p.m. Central</span><span>Mock website for demo purposes</span></div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Division data (from the Mosaik FAQ v1.0 and the call flow) ---------- */
+const D=[
+{slug:"it-solutions",n:"IT Solutions",k:"IT",c:"var(--it)",lead:"Ash Terry",leadRole:"Founding partner, IT Solutions",who:"Led by Ash Terry",
+ tag:"Technology that just works, so your team can too.",
+ intro:"Managed IT, networks, security, Microsoft 365, backups and phones for Texas businesses, with on-site and remote support.",
+ pills:["Managed IT","Networks and Wi-Fi","Cybersecurity","Microsoft 365","Backups","Servers","Cabling","VoIP phones"],
+ svc:[["Managed IT","Ongoing support under a monthly agreement: monitoring, maintenance, patching, help desk, and on-site and remote support."],
+  ["Networks and Wi-Fi","Business and guest Wi-Fi, routers, switches, access points, firewalls and remote access. We'll coordinate with your internet provider."],
+  ["Structured cabling","Ethernet drops, racks and patch panels, installed cleanly and labelled."],
+  ["Cybersecurity","Endpoint protection, email security, backups and multi-factor authentication, plus security assessments, password management and phishing training."],
+  ["Microsoft 365 and cloud","Admin and licences, email setup and migration, Teams, SharePoint and OneDrive, and cloud migration and backup."],
+  ["Backup and recovery","Computer, server and cloud backups, tested recovery, data restores, and disaster recovery and continuity plans."],
+  ["Computers and servers","Setup, repair and upgrades, employee onboarding and offboarding, printers and scanners, and server installs and maintenance."],
+  ["Phones and video","VoIP phone setup and support, video conferencing, and taking over or replacing your existing phone system."],
+  ["Consulting and projects","One-time work billed hourly or by the project, like a network install or an office move."]],
+ call:{title:"Already have an IT person?",text:"We can fully manage your IT, or back up your internal person or team with specific projects and security. Many businesses use both managed IT and project work."},
+ serve:["Small and mid-sized businesses","Professional offices","Hotels, restaurants and retail","Medical and dental offices","Construction and field service","Nonprofits and churches","Multi-location businesses"],
+ say:["IT","tech support","help desk","network problems","Wi-Fi problems","email problems","Microsoft 365 support","cybersecurity","VoIP support"],
+ sayQ:"Do you provide IT for hotels and restaurants?",cat:"IT Solutions",fallback:"front desk"},
+{slug:"pest-control",n:"Pest Control",k:"PC",c:"var(--pest)",lead:"Mason Hix",leadRole:"Founding partner, leads every pest account",who:"Led by Mason Hix",
+ tag:"Pest control that keeps them out, not just knocks them down.",
+ intro:"Residential and commercial service for termites, bed bugs, rodents and everyday pests, with one-time treatments or recurring plans.",
+ pills:["Residential","Commercial","Termites","Bed bugs","Rodents","Yard and mosquito spraying","One-time or recurring"],
+ svc:[["General pest control","Ants, cockroaches, spiders, scorpions, crickets, earwigs, silverfish, centipedes, millipedes and pantry pests."],
+  ["Termites","Inspections, treatment and monitoring, wood-destroying insect reports, and preconstruction treatment."],
+  ["Bed bugs","Inspection, treatment and follow-up."],
+  ["Rodents","Inspection, trapping and removal, bait stations and monitoring, entry points found and sealed, and recurring monitoring."],
+  ["Yard and outdoor","Mosquitoes, fleas and ticks, and fire ants, plus wasps, hornets and yellow jackets when the nest is accessible."],
+  ["Keep them out","Entry-point inspections, sealed gaps and cracks, door sweeps, and advice on screens, vents, moisture and sanitation."]],
+ call:{title:"Pest control giveaway",text:"Through December 31, 2026, enter to win one year of general pest control for one home or business in 2027. Drawing January 1, 2027. Open to Texas residents and businesses 18+ within 50 miles of Amarillo. Covers quarterly general pest and basic rodent service; excludes termites, bed bugs and mosquito or yard spraying. Ask the team for full rules."},
+ serve:["Homes","Offices","Restaurants","Hotels","Apartments","Retail","Warehouses","Schools and churches","Healthcare and senior living","Property management portfolios"],
+ say:["exterminator","bug problems","termite inspection","roach control","mice problems","rat problems","mosquito control","bed bug treatment"],
+ sayQ:"Do you treat bed bugs?",cat:"Pest Control",fallback:"front desk"},
+{slug:"commercial-cleaning",n:"Commercial Cleaning",k:"CC",c:"var(--clean)",lead:"Ryan Nash",leadRole:"Founding partner, Commercial Cleaning",who:"Led by Ryan Nash",
+ tag:"A clean, ready building, on the schedule you set.",
+ intro:"Office, post-construction, warehouse, floor, window and specialty cleaning for commercial properties, nightly, weekly or one time.",
+ pills:["Offices","Post-construction","Warehouses","Floors","Windows","Disinfecting","Events","Shredding","Data centers"],
+ svc:[["Office cleaning","Recurring cleaning planned around your business hours, nightly, several times a week or weekly."],
+  ["Post-construction","Rough cleans through final detail cleans before the walkthrough, touch-ups before move-in, phased cleaning for large projects, and job-site trailers."],
+  ["Industrial and warehouse","Cleaning programs for warehouses and industrial spaces."],
+  ["Floor care","Strip, wax and buff, routine floor maintenance, and carpet care."],
+  ["Windows","Interior and exterior glass for storefronts and offices, one time or recurring."],
+  ["Electrostatic disinfecting","High-touch and hard-to-reach surfaces, routinely or as needed, added to your regular cleaning."],
+  ["Events","Pre-event prep, day-of attendants and post-event cleanup."],
+  ["Paper shredding","Scheduled or one-time pickup, including office clean-outs."],
+  ["Data centers","Data halls and electrical, UPS and battery rooms to ISO 14644 cleanroom standards, with particle testing, HEPA-filtered anti-static equipment and OSHA and lockout-tagout trained crews."]],
+ call:{title:"Done right, every time",text:"Every job gets a clear scope and a custom checklist. Ryan and his team walk the space against that checklist and fix missed items right away, and you have one Mosaik contact for scheduling and changes."},
+ serve:["Offices","Warehouses","Construction sites","Retail","Medical offices","Churches","Schools","Event venues"],
+ say:["cleaning","janitorial","office cleaning","floor care","carpet cleaning","window cleaning","post construction cleaning","commercial disinfection"],
+ sayQ:"Can you clean after business hours?",cat:"Commercial Cleaning",fallback:"front desk"},
+{slug:"lawn-care",n:"Lawn Care",k:"LC",c:"var(--lawn)",lead:null,who:"Year-round grounds care",
+ tag:"Grounds that look sharp in every season.",
+ intro:"Mowing, cleanups, irrigation and snow and ice removal, all year round, for commercial properties and homeowners.",
+ pills:["Mowing","Edging and trimming","Seasonal cleanups","Irrigation and sprinklers","Snow and ice removal"],
+ svc:[["Mowing, edging and trimming","Regular, recurring lawn service on a schedule that fits your property."],
+  ["Seasonal cleanups","Spring and fall cleanups to keep grounds tidy between seasons."],
+  ["Irrigation and sprinklers","Repairs, seasonal start-ups, winterization and system checks."],
+  ["Snow and ice removal","Lots, walks and entries kept open and safe for commercial properties."]],
+ call:{title:"One crew, all year",text:"Set up a regular schedule for mowing, seasonal cleanups and irrigation checks, and the same team keeps your entries clear when the snow comes."},
+ serve:["Commercial properties","Office parks","HOAs and multifamily","Retail centers","Homeowners"],
+ say:["lawn","mowing","landscaping","yard work","sprinkler repair","irrigation","snow removal","de-icing"],
+ sayQ:"Do you offer snow and ice removal?",cat:"Lawn Care",fallback:"voicemail"},
+{slug:"marketing-and-media",n:"Marketing and Media",k:"MM",c:"var(--mkt)",lead:null,who:"For local businesses",
+ tag:"Get found, get called, get chosen.",
+ intro:"Websites, local SEO, Google Business Profile, social media and paid ads for small local businesses.",
+ pills:["Websites","SEO","Google Business Profile","Social media","Paid ads"],
+ svc:[["Websites","Fast, mobile-friendly sites with lead forms. We can handle hosting and updates, or improve the site you already have."],
+  ["Local SEO","Local SEO, on-page optimisation and content to help customers find you online."],
+  ["Google Business Profile","Setup and cleanup, photos and posts, and a review strategy."],
+  ["Social media","Platform setup, content calendars, and posting and management."],
+  ["Paid ads","Google and social media campaigns, set up, managed and reported on."]],
+ call:{title:"Know what's working",text:"Every project starts with a plan covering what we'll build, when you'll see it and how results will be measured. You'll get regular, plain-English updates."},
+ serve:["Service businesses","Contractors and trades","Retailers","Restaurants","Professional services","Nonprofits"],
+ say:["marketing","social media","advertising","website design","SEO","Google ads","Google Business Profile","branding"],
+ sayQ:"Can you help with my Google Business Profile?",cat:"Marketing and Media",fallback:"voicemail"},
+{slug:"workforce-solutions",n:"Workforce Solutions",k:"WF",c:"var(--work)",lead:"Kadie Smiley",leadRole:"Accountant and operator, Workforce Solutions",who:"Led by Kadie Smiley",
+ tag:"The people side of your business, handled.",
+ intro:"Staffing and temp hire, HR support, payroll and bookkeeping for local employers, on their own or together.",
+ pills:["Staffing and temp hire","HR support","Payroll","Bookkeeping"],
+ svc:[["Staffing","Temporary, seasonal, temp-to-hire and project staffing for busy seasons, projects and gaps."],
+  ["HR support","Day-to-day HR help for businesses without a full HR department: hiring and onboarding, employee documentation, and policies and HR questions."],
+  ["Payroll","Payroll processing, pay runs and payroll records, so your staff are paid on schedule."],
+  ["Bookkeeping","Day-to-day books, reconciliations and monthly reports."]],
+ call:{title:"Looking for work?",text:"See current openings and apply on the Careers page, or reach us by phone or email. Employers can use staffing and payroll on their own or together, with one point of contact."},
+ serve:["Local employers","Seasonal businesses","Growing teams without HR","Businesses that need books kept"],
+ say:["HR","human resources","staffing","temp staff","temp to hire","seasonal staff","payroll","bookkeeping"],
+ sayQ:"Do you provide temporary or seasonal staff?",cat:"Workforce Solutions",fallback:"voicemail"}
+];
+const bySlug=Object.fromEntries(D.map(d=>[d.slug,d]));
+
+/* ---------- FAQ (Mosaik Services Group FAQ v1.0) ---------- */
+const Q=[
+["General","What is Mosaik Services Group?","Mosaik Services Group is an Amarillo, Texas company that brings six services under one group: Commercial Cleaning, Pest Control, IT Solutions, Marketing and Media, Lawn Care, and Workforce Solutions. Each division is led by a specialist, and you have one point of contact for all of them."],
+["General","What areas do you serve?","We serve customers across Texas from our base in Amarillo. If you're not sure whether we cover your location, just ask and the team will confirm."],
+["General","How do I get a quote?","Request a quote on our website, call (201) 586-7244, or email info@mosaikservicesgroup.com. Pick one or more divisions, or choose Help Me Build a Plan if you're not sure, and the request goes to the right team."],
+["General","How much do your services cost?","Pricing isn't published. Every quote is built for your property or project, so the team will give you a price after learning what you need."],
+["General","Can I use more than one division?","Yes. That's the idea behind Mosaik. One contact can coordinate several divisions for you, and the divisions share information and work together."],
+["IT Solutions","What IT services do you offer?","Mosaik IT Solutions covers managed IT, networks and Wi-Fi, cybersecurity, Microsoft 365 and cloud, backup and recovery, computers and equipment, servers, cabling, VoIP phones, and IT consulting and projects."],
+["IT Solutions","What's the difference between managed IT and project work?","Managed IT is ongoing support under a monthly agreement, covering monitoring, maintenance, patching, help desk, and on-site and remote support. Project work is one-time work billed hourly or by the project, like a network install or an office move. Many businesses use both."],
+["IT Solutions","How do you handle cybersecurity?","We start by learning your business and its risks, then put practical protections in place, such as endpoint protection, email security, backups, and multi-factor authentication. We also offer security assessments, password management, and phishing training."],
+["IT Solutions","Can you take over our existing phone system?","Often, yes. We review your current phone system, recommend whether to keep, move or replace it, and then handle the transition. We also set up and support VoIP phones and video conferencing."],
+["IT Solutions","Do you provide IT for hotels and restaurants?","Yes. We handle hotel and guest Wi-Fi, front desk workstations, property management system coordination, point-of-sale connectivity, and separate guest and business networks for hotels, restaurants and retail."],
+["IT Solutions","Do you offer remote IT support?","Yes. We're based in Amarillo, serve customers across Texas, and remote support is available."],
+["Pest Control","Do you treat bed bugs?","Yes. We inspect for bed bugs, treat them, and follow up."],
+["Pest Control","Should I get a one-time treatment or a recurring plan?","It depends on the problem and your property. We start with an inspection, then recommend either a one-time treatment or a recurring plan. Recurring plans cover the interior, exterior and entry points, with timing adjusted to the season."],
+["Pest Control","Do you treat termites?","Yes. We offer termite inspections, treatment and monitoring, wood-destroying insect reports, and preconstruction treatment."],
+["Pest Control","What if pests come back between visits?","Just call us and we'll schedule a follow-up visit."],
+["Pest Control","Is your pest treatment safe for kids and pets?","Before any treatment, the team walks you through the products they plan to use and any precautions for your family, pets or customers."],
+["Commercial Cleaning","Can you clean after business hours?","Yes. Tell us your hours and we'll plan cleaning around them."],
+["Commercial Cleaning","Do you do post-construction cleanup?","Yes, from rough cleans through final detail cleans before the walkthrough and touch-ups before move-in, including debris and dust removal. For large projects we clean in phases and can handle job-site trailers and site offices."],
+["Commercial Cleaning","How often can you clean?","Any frequency you need: nightly, several times a week, weekly, or one time. We recommend a schedule after a walkthrough, and you decide."],
+["Commercial Cleaning","Do you do residential or house cleaning?","Our cleaning division focuses on commercial properties like offices, warehouses, construction sites, retail, medical offices, churches, schools and event venues. The team can tell you if your space is a fit."],
+["Commercial Cleaning","How is cleaning priced?","Every cleaning quote is custom, based on the size of the space, the services you need, and how often."],
+["Lawn Care","Do you offer snow and ice removal?","Yes. Snow and ice removal is part of Mosaik Lawn Care. We keep lots, walks and entries open and safe for commercial properties."],
+["Lawn Care","Do you repair sprinklers and irrigation?","Yes. We repair irrigation systems, do seasonal start-ups and winterization, and run system checks."],
+["Lawn Care","Do you offer recurring lawn service?","Yes. We set up regular schedules for mowing, seasonal cleanups, and irrigation checks."],
+["Lawn Care","Who does Lawn Care work with?","We work with commercial properties, office parks, HOAs and multifamily properties, retail centers, and homeowners."],
+["Marketing and Media","Can you help with my Google Business Profile?","Yes. We set up and clean up Google Business Profiles, add photos and posts, and help with a review strategy."],
+["Marketing and Media","Do you build websites?","Yes. We design and build fast, mobile-friendly websites with lead forms, and we can handle hosting and updates."],
+["Marketing and Media","Can you help if I already have a website?","Yes. Share your current site and your goals on the quote form, and the team will recommend next steps."],
+["Marketing and Media","Do you run paid ads?","Yes. We set up, manage and report on ad campaigns on Google and social media."],
+["Marketing and Media","How will I know if the marketing is working?","Every project starts with a plan covering what we'll build, when you'll see it, and how results will be measured. You'll get regular, plain-English updates on what's working."],
+["Workforce Solutions","Do you provide temporary or seasonal staff?","Yes. We provide temporary, seasonal, temp-to-hire and project staffing for busy seasons, projects, and gaps."],
+["Workforce Solutions","Do you offer HR support?","Yes. We give day-to-day HR help to businesses without a full HR department, including hiring and onboarding, employee documentation, and policies and HR questions."],
+["Workforce Solutions","Do you do payroll?","Yes. We handle payroll processing, pay runs and payroll records, so your staff are paid on schedule."],
+["Workforce Solutions","Can I combine staffing and payroll?","Yes. You can use either service on its own or together, with one point of contact."],
+["Workforce Solutions","I'm looking for work. Can I sign up with Workforce Solutions?","Yes. You can see current openings and apply on the Careers page of our website, or reach us by phone or email."]
+];
+const qItem=(q,open,tag)=>`<details class="q"${open?' open':''}><summary>${tag?`<span class="qtag">${esc(tag)}</span>`:''}${esc(q[1])}</summary><p>${esc(q[2])}</p></details>`;
+
+/* ---------- Shared bits: nav dropdown, footer, home cards ---------- */
+document.getElementById('ddm').innerHTML=D.map(d=>`<a href="#/${d.slug}" style="--c:${d.c}"><i></i>${esc(d.n)}</a>`).join('');
+document.getElementById('fdiv').innerHTML=D.map(d=>`<li><a href="#/${d.slug}">${esc(d.n)}</a></li>`).join('');
+document.getElementById('dgrid').innerHTML=D.map(d=>`<a class="d" href="#/${d.slug}" style="--c:${d.c}"><header><i class="ic">${d.k}</i><div><h3>${esc(d.n)}</h3><div class="who">${esc(d.who)}</div></div></header><ul class="pills">${d.pills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ask"><span>Ask Mia: <b>“${esc(d.sayQ)}”</b></span><span class="go">View page →</span></div></a>`).join('');
+const dd=document.getElementById('dd');
+document.addEventListener('click',e=>{if(!dd.contains(e.target))dd.open=false});
+
+/* ---------- Hours (America/Chicago), mirrors the call flow's hours node ---------- */
+const H=[["Sunday",null],["Monday","8:00 am – 5:00 pm"],["Tuesday","8:00 am – 5:00 pm"],["Wednesday","8:00 am – 5:00 pm"],["Thursday","8:00 am – 5:00 pm"],["Friday","8:00 am – 5:00 pm"],["Saturday",null]];
+let today=-1,open=false;
+try{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));today=now.getDay();const m=now.getHours()*60+now.getMinutes();open=today>=1&&today<=5&&m>=480&&m<1020}catch(e){}
+document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===today?'today':''}"><td>${H[i][0]}${i===today?' (today)':''}</td><td>${H[i][1]||'Closed, voicemail'}</td></tr>`).join('');
+const setStatus=()=>document.querySelectorAll('.status').forEach(st=>{if(today>=0&&!open){st.textContent="Our office is closed right now";st.classList.add('closed')}});
+setStatus();
+
+/* ---------- Home FAQ ---------- */
+const cats=["All","General",...D.map(d=>d.cat)];let cur="All";
+const short={"IT Solutions":"IT","Pest Control":"Pest","Commercial Cleaning":"Cleaning","Lawn Care":"Lawn","Marketing and Media":"Marketing","Workforce Solutions":"Workforce"};
+const tabs=document.getElementById('tabs'),qa=document.getElementById('qa');
+function renderFaq(){
+  tabs.innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${short[c]||c}</button>`).join('');
+  const list=cur==="All"?Q.filter((q,i)=>q[0]==="General"||Q.findIndex(x=>x[0]===q[0])===i||Q.filter(x=>x[0]===q[0]).indexOf(q)<2):Q.filter(q=>q[0]===cur);
+  qa.innerHTML=list.map((q,i)=>qItem(q,i===0,cur==="All"?(short[q[0]]||q[0]):null)).join('');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderFaq()});
+renderFaq();
+
+/* ---------- Quote form (mock) ---------- */
+const P=[...D.map(d=>d.n),"Help me build a plan"];
+document.getElementById('picks').innerHTML=P.map(p=>`<label><input type="checkbox" value="${esc(p)}">${esc(p)}</label>`).join('');
+const f=document.getElementById('f'),done=document.getElementById('done');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim();
+  const sel=[...document.querySelectorAll('#picks input:checked')].map(x=>x.value);
+  done.style.display='block';
+  if(!n||!p){done.textContent='Almost there. Please add your name and a phone number.';return}
+  done.innerHTML=`<b>Thank you, ${esc(n.split(' ')[0])}.</b> This is a demo, so nothing was sent. On the real site, the team would call ${esc(p)} about ${esc(sel.length?sel.join(', '):'your request')} within one business day.`;
+});
+function prefill(name){document.querySelectorAll('#picks input').forEach(i=>{if(i.value===name)i.checked=true})}
+
+/* ---------- Division page ---------- */
+const home=document.getElementById('home'),dv=document.getElementById('div');
+function renderDiv(d){
+  const faqs=Q.filter(q=>q[0]===d.cat);
+  const ans=(Q.find(q=>q[1]===d.sayQ)||[,,""])[2];
+  const others=D.filter(x=>x!==d);
+  const an=/^[AEIOU]/.test(d.n)?"an":"a";
+  dv.style.setProperty('--c',d.c);
+  const fb=d.fallback==="front desk"?"Mia tries the front desk next, then voicemail":"Mia lets you know and sends you to voicemail so someone can call you back";
+  dv.innerHTML=`
+  <header class="dhero"><div class="wrap">
+    <div class="crumb"><a href="#top">Home</a> / <a href="#divisions">Divisions</a> / <span style="color:var(--ink)">${esc(d.n)}</span></div>
+    <div>
+      <div class="dk"><i class="ic">${d.k}</i>Mosaik ${esc(d.n)}</div>
+      <h1>${esc(d.tag)}</h1>
+      <p class="intro">${esc(d.intro)}</p>
+      ${d.lead?`<div class="leadby"><i>${esc(d.lead.split(' ').map(w=>w[0]).join(''))}</i>Led by ${esc(d.lead)} · <span style="color:var(--mute);font-weight:500">${esc(d.leadRole)}</span></div>`:`<div class="leadby"><i>M</i>Backed by Mosaik's shared team</div>`}
+      <div class="row"><a class="btn p" href="#quote" data-pre="${esc(d.n)}">Get ${an} ${esc(d.n)} quote</a><a class="btn s ph" href="tel:+12015867244">Call (201) 586-7244</a></div>
+      <div class="mock">Mock website for demo purposes.</div>
+    </div>
+    <div class="trans" aria-label="Sample call with Mia">
+      <b><i></i>Sample call with Mia<span>Main line</span></b>
+      <div class="msg mia" style="animation-delay:.1s"><small>Mia</small>Thank you for calling Mosaik Services Group. This is Mia. Which division can I help you with today, or what question can I answer?</div>
+      <div class="msg you" style="animation-delay:.7s"><small>Caller</small>${esc(d.say[0].charAt(0).toUpperCase()+d.say[0].slice(1))}, please.</div>
+      <div class="msg mia" style="animation-delay:1.3s"><small>Mia</small>Sure. Do you have a question about ${esc(d.n)}, or should I connect you with the team?</div>
+      <div class="msg you" style="animation-delay:1.9s"><small>Caller</small>${esc(d.sayQ)}</div>
+      <div class="msg mia" style="animation-delay:2.5s"><small>Mia</small>${esc(ans)} Is there anything else I can help you with?</div>
+      <p class="ft">Answers come only from Mosaik's approved FAQ. Anything it doesn't cover goes straight to the ${esc(d.n)} team.</p>
+    </div>
+  </div></header>
+
+  <section class="band"><div class="wrap">
+    <h2>What we do</h2>
+    <p class="lead">Pricing is always a custom quote, built for your property or project.</p>
+    <div class="svc">${d.svc.map(s=>`<div class="sv"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}</div>
+    <div class="callout"><i class="ic" style="--c:${d.c}">${d.k}</i><div><h3>${esc(d.call.title)}</h3><p>${esc(d.call.text)}</p></div></div>
+  </div></section>
+
+  <section class="band" style="background:var(--tint)"><div class="wrap split">
+    <div>
+      <h2 style="font-size:clamp(26px,3vw,34px)">Who we work with</h2>
+      <div class="chips c">${d.serve.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+      <h2 style="font-size:clamp(26px,3vw,34px);margin-top:34px">Say any of these to Mia</h2>
+      <p class="lead">She'll recognise them and route you to ${esc(d.n)}.</p>
+      <div class="chips sayc">${d.say.map(s=>`<span>“${esc(s)}”</span>`).join('')}</div>
+    </div>
+    <div>
+      <h2 style="font-size:clamp(26px,3vw,34px)">When you call about ${esc(d.n)}</h2>
+      <ol class="flow">
+        <li><span><b>Tell Mia what you need.</b> Name the division or describe the problem.</span></li>
+        <li><span><b>Question or connect?</b> Mia asks whether you'd like an answer or the team.</span></li>
+        <li><span><b>Get an answer.</b> She answers from the FAQ, then asks if there's anything else.</span></li>
+        <li><span><b>Or get connected.</b> She puts you through to the ${esc(d.n)} team.</span></li>
+        <li><span><b>No one available?</b> ${esc(fb)}.</span></li>
+      </ol>
+      <div class="say" style="background:var(--card);border:1px solid var(--line)"><b class="status">Mia is answering calls now</b><p>Monday to Friday, 8 a.m. to 5 p.m. Central. After hours, leave a voicemail.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap" style="max-width:900px">
+    <h2>${esc(d.n)} questions</h2>
+    <p class="lead" style="margin-bottom:10px">The same answers Mia gives on the phone.</p>
+    ${faqs.map((q,i)=>qItem(q,i===0)).join('')}
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="dcta"><div><h2>Ready for ${an} ${esc(d.n)} quote?</h2><p>We get back to quote requests within one business day.</p></div><div class="row"><a class="btn p" href="#quote" data-pre="${esc(d.n)}">Request a quote</a><a class="btn s ph" href="tel:+12015867244">(201) 586-7244</a></div></div>
+  </div></section>
+
+  <section class="band" style="background:var(--tint)"><div class="wrap">
+    <h2 style="font-size:clamp(26px,3vw,34px)">Pair it with another division</h2>
+    <p class="lead">One Mosaik contact can coordinate several divisions for you.</p>
+    <div class="others">${others.map(o=>`<a href="#/${o.slug}" style="--c:${o.c}"><i class="ic">${o.k}</i>${esc(o.n)}</a>`).join('')}</div>
+  </div></section>`;
+}
+dv.addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(a)prefill(a.dataset.pre)});
+
+/* ---------- Router: #/slug shows a division page, anything else shows home ---------- */
+function route(){
+  const h=location.hash||"";dd.open=false;
+  const m=h.match(/^#\/([\w-]+)/);
+  const d=m&&bySlug[m[1]];
+  document.querySelectorAll('#ddm a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===h));
+  dd.classList.toggle('on',!!d);
+  if(d){
+    home.hidden=true;dv.hidden=false;renderDiv(d);setStatus();
+    document.title=`${d.n} · Mosaik Services Group`;window.scrollTo(0,0);
+  }else{
+    const wasDiv=!dv.hidden;
+    dv.hidden=true;home.hidden=false;document.title="Mosaik Services Group";
+    const el=h&&h.length>1&&!h.startsWith('#/')?document.getElementById(h.slice(1)):null;
+    if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:wasDiv?'auto':'smooth'}));
+    else if(wasDiv||h==="#top")window.scrollTo(0,0);
+  }
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
